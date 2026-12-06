@@ -20,6 +20,7 @@ and fresh: it inverts the "tests pass" relief instead of repeating the
 stock "tests are somebody else's problem" complaint.
 
 Standard library only, no network, no randomness.
+Gate: /output/entry.txt, UTF-8, 1-280 characters, single line.
 """
 
 import os
@@ -35,6 +36,7 @@ def main() -> int:
     if "\n" in ENTRY or "\r" in ENTRY:
         print("entry must be a single line", file=sys.stderr)
         return 1
+    # Gate enforced here as well as in the kit: 1-280 chars, one line.
     if not 1 <= len(ENTRY) <= 280:
         print("entry must be 1-280 characters", file=sys.stderr)
         return 1
